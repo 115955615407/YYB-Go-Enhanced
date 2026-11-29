@@ -21,11 +21,13 @@ COPY cmd ./cmd
 COPY internal ./internal
 COPY resource ./resource
 COPY VERSION Dockerfile ./
-RUN go test ./...
+
+# 删掉这里的 RUN go test ./... ！测试交给 Actions job
 RUN test -n "$TARGETARCH" \
     && CGO_ENABLED=0 GOOS="$TARGETOS" GOARCH="$TARGETARCH" go build -trimpath -ldflags="-s -w -X yyb_go/internal/version.Version=${VERSION} -X yyb_go/internal/version.Commit=${COMMIT} -X yyb_go/internal/version.BuildDate=${BUILD_DATE}" -o /out/yyb-go ./cmd/yyb-go
 
-FROM alpine:3.21
+# 重点：加上 --platform=$TARGETPLATFORM，保证alpine基础镜像和目标架构一致
+FROM --platform=$TARGETPLATFORM alpine:3.21
 ARG VERSION=0.3.13
 LABEL org.opencontainers.image.version=$VERSION
 

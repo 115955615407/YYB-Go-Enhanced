@@ -7,7 +7,7 @@ on:
 
 env:
   REGISTRY: docker.io
-  IMAGE_NAME: chitianshi/yyb-go
+  IMAGE_NAME: chitiianshi2/yyb-go
 
 jobs:
   test:
